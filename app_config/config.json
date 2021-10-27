@@ -1,0 +1,39 @@
+{
+  "version": {
+    "version": "1.0"
+  },
+  "services_info": {
+    "pdf_parser" : {
+      "host": "http://172.17.0.2:8070",
+      "end_point": "/api/processFulltextDocument"
+    },
+    "abstract_classifier": {
+      "host": "http://172.17.0.3:8080",
+      "end_point": "/azbert/abstract_predict"
+    },
+    "solr": {
+      "host": "http://172.17.0.4:8983",
+      "core": "artu_summarize_core"
+    }
+  },
+  "app_data": {
+    "tmp_data_dir": "/data/tmp",
+    "src_code_dir": "/work/code",
+    "abstract_sent_par_classification_model": "/data/models/random_forest_model.pkl"
+  },
+
+  "az_mapping": {
+    "proposal": "Method",
+    "proposal_implementation": "Method",
+    "observation": "Result",
+    "result": "Result",
+    "result_means": "Method",
+    "conclusion": "Result",
+    "means": "Method",
+    "motivation_problem": "Method",
+    "motivation_hypothesis": "Method",
+    "motivation_background": "Method",
+    "information_additional": "Method"
+  },
+  "az_categories": ["Method", "Result"]
+}

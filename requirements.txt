@@ -1,0 +1,10 @@
+flask
+gunicorn
+requests
+bs4
+beautifulsoup4
+lxml
+nltk
+pandas
+sklearn
+lexrank
