@@ -1,0 +1,553 @@
+{
+  "total_size": 91,
+  "total_method_count": 350,
+  "total_result_count": 268,
+  "lexicon": [
+    {
+      "word": "conclude that",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "novel",
+      "method_count": 10,
+      "result_count": 0,
+      "total_count": 10
+    },
+    {
+      "word": "performs",
+      "method_count": 1,
+      "result_count": 6,
+      "total_count": 7
+    },
+    {
+      "word": "utilizes",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "provides",
+      "method_count": 5,
+      "result_count": 2,
+      "total_count": 7
+    },
+    {
+      "word": "provide",
+      "method_count": 8,
+      "result_count": 6,
+      "total_count": 14
+    },
+    {
+      "word": "demonstrate that",
+      "method_count": 1,
+      "result_count": 2,
+      "total_count": 3
+    },
+    {
+      "word": "experiments",
+      "method_count": 4,
+      "result_count": 8,
+      "total_count": 12
+    },
+    {
+      "word": "reduces",
+      "method_count": 2,
+      "result_count": 5,
+      "total_count": 7
+    },
+    {
+      "word": "introduce",
+      "method_count": 12,
+      "result_count": 1,
+      "total_count": 13
+    },
+    {
+      "word": "implemented",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "formulated",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "robust",
+      "method_count": 6,
+      "result_count": 4,
+      "total_count": 10
+    },
+    {
+      "word": "accuracy",
+      "method_count": 2,
+      "result_count": 5,
+      "total_count": 7
+    },
+    {
+      "word": "introducing",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "analyze",
+      "method_count": 4,
+      "result_count": 2,
+      "total_count": 6
+    },
+    {
+      "word": "hypothesize",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "measure",
+      "method_count": 2,
+      "result_count": 1,
+      "total_count": 3
+    },
+    {
+      "word": "compare",
+      "method_count": 3,
+      "result_count": 5,
+      "total_count": 8
+    },
+    {
+      "word": "approach",
+      "method_count": 11,
+      "result_count": 7,
+      "total_count": 18
+    },
+    {
+      "word": "results",
+      "method_count": 10,
+      "result_count": 10,
+      "total_count": 20
+    },
+    {
+      "word": "suggests that",
+      "method_count": 0,
+      "result_count": 2,
+      "total_count": 2
+    },
+    {
+      "word": "improvements",
+      "method_count": 2,
+      "result_count": 1,
+      "total_count": 3
+    },
+    {
+      "word": "found that",
+      "method_count": 0,
+      "result_count": 2,
+      "total_count": 2
+    },
+    {
+      "word": "motivates",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "adopt",
+      "method_count": 4,
+      "result_count": 0,
+      "total_count": 4
+    },
+    {
+      "word": "argue that",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "finally",
+      "method_count": 0,
+      "result_count": 6,
+      "total_count": 6
+    },
+    {
+      "word": "resulting",
+      "method_count": 3,
+      "result_count": 2,
+      "total_count": 5
+    },
+    {
+      "word": "overfitting",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "researchers",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "show",
+      "method_count": 8,
+      "result_count": 22,
+      "total_count": 30
+    },
+    {
+      "word": "shows",
+      "method_count": 0,
+      "result_count": 3,
+      "total_count": 3
+    },
+    {
+      "word": "empirical",
+      "method_count": 1,
+      "result_count": 2,
+      "total_count": 3
+    },
+    {
+      "word": "extend",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "robustness",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "successfully",
+      "method_count": 0,
+      "result_count": 2,
+      "total_count": 2
+    },
+    {
+      "word": "develop",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "efficiency",
+      "method_count": 3,
+      "result_count": 3,
+      "total_count": 6
+    },
+    {
+      "word": "in contrast to",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "propose",
+      "method_count": 30,
+      "result_count": 7,
+      "total_count": 37
+    },
+    {
+      "word": "perform",
+      "method_count": 16,
+      "result_count": 19,
+      "total_count": 35
+    },
+    {
+      "word": "conclude",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "evaluation",
+      "method_count": 1,
+      "result_count": 3,
+      "total_count": 4
+    },
+    {
+      "word": "combine",
+      "method_count": 6,
+      "result_count": 1,
+      "total_count": 7
+    },
+    {
+      "word": "state-of-the-art",
+      "method_count": 5,
+      "result_count": 7,
+      "total_count": 12
+    },
+    {
+      "word": "promising results",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "discuss",
+      "method_count": 1,
+      "result_count": 1,
+      "total_count": 2
+    },
+    {
+      "word": "apply",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "our method",
+      "method_count": 1,
+      "result_count": 1,
+      "total_count": 2
+    },
+    {
+      "word": "implement",
+      "method_count": 2,
+      "result_count": 1,
+      "total_count": 3
+    },
+    {
+      "word": "report",
+      "method_count": 1,
+      "result_count": 2,
+      "total_count": 3
+    },
+    {
+      "word": "unlike",
+      "method_count": 2,
+      "result_count": 1,
+      "total_count": 3
+    },
+    {
+      "word": "our work",
+      "method_count": 1,
+      "result_count": 1,
+      "total_count": 2
+    },
+    {
+      "word": "procedure",
+      "method_count": 2,
+      "result_count": 0,
+      "total_count": 2
+    },
+    {
+      "word": "evaluate",
+      "method_count": 1,
+      "result_count": 2,
+      "total_count": 3
+    },
+    {
+      "word": "improve",
+      "method_count": 9,
+      "result_count": 14,
+      "total_count": 23
+    },
+    {
+      "word": "indicate that",
+      "method_count": 0,
+      "result_count": 2,
+      "total_count": 2
+    },
+    {
+      "word": "proposes",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "conduct",
+      "method_count": 3,
+      "result_count": 0,
+      "total_count": 3
+    },
+    {
+      "word": "offer",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "describe",
+      "method_count": 5,
+      "result_count": 0,
+      "total_count": 5
+    },
+    {
+      "word": "outperform",
+      "method_count": 1,
+      "result_count": 6,
+      "total_count": 7
+    },
+    {
+      "word": "exploit",
+      "method_count": 6,
+      "result_count": 2,
+      "total_count": 8
+    },
+    {
+      "word": "state of the art",
+      "method_count": 1,
+      "result_count": 3,
+      "total_count": 4
+    },
+    {
+      "word": "adaptable",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "experimentally",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "achieves",
+      "method_count": 4,
+      "result_count": 6,
+      "total_count": 10
+    },
+    {
+      "word": "show that",
+      "method_count": 3,
+      "result_count": 13,
+      "total_count": 16
+    },
+    {
+      "word": "presents",
+      "method_count": 4,
+      "result_count": 0,
+      "total_count": 4
+    },
+    {
+      "word": "rate",
+      "method_count": 12,
+      "result_count": 9,
+      "total_count": 21
+    },
+    {
+      "word": "outperforms",
+      "method_count": 1,
+      "result_count": 4,
+      "total_count": 5
+    },
+    {
+      "word": "evaluations",
+      "method_count": 0,
+      "result_count": 2,
+      "total_count": 2
+    },
+    {
+      "word": "prove that",
+      "method_count": 0,
+      "result_count": 1,
+      "total_count": 1
+    },
+    {
+      "word": "address",
+      "method_count": 4,
+      "result_count": 0,
+      "total_count": 4
+    },
+    {
+      "word": "improvement",
+      "method_count": 3,
+      "result_count": 3,
+      "total_count": 6
+    },
+    {
+      "word": "improved",
+      "method_count": 3,
+      "result_count": 5,
+      "total_count": 8
+    },
+    {
+      "word": "present",
+      "method_count": 31,
+      "result_count": 7,
+      "total_count": 38
+    },
+    {
+      "word": "technique",
+      "method_count": 7,
+      "result_count": 2,
+      "total_count": 9
+    },
+    {
+      "word": "improves",
+      "method_count": 1,
+      "result_count": 3,
+      "total_count": 4
+    },
+    {
+      "word": "conducted",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "rates",
+      "method_count": 0,
+      "result_count": 3,
+      "total_count": 3
+    },
+    {
+      "word": "this work",
+      "method_count": 6,
+      "result_count": 0,
+      "total_count": 6
+    },
+    {
+      "word": "performance",
+      "method_count": 14,
+      "result_count": 12,
+      "total_count": 26
+    },
+    {
+      "word": "error rates",
+      "method_count": 0,
+      "result_count": 2,
+      "total_count": 2
+    },
+    {
+      "word": "describes",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "our experminets",
+      "method_count": 0,
+      "result_count": 0,
+      "total_count": 0
+    },
+    {
+      "word": "this paper",
+      "method_count": 27,
+      "result_count": 0,
+      "total_count": 27
+    },
+    {
+      "word": "observe that",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    },
+    {
+      "word": "proposed",
+      "method_count": 11,
+      "result_count": 6,
+      "total_count": 17
+    },
+    {
+      "word": "utilize",
+      "method_count": 1,
+      "result_count": 0,
+      "total_count": 1
+    }
+  ]
+}

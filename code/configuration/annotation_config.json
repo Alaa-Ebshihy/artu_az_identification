@@ -1,0 +1,42 @@
+{
+  "sections_structure": {
+    "default_header": "METHOD",
+    "headers": [
+      {
+        "key": "INTRODUCTION",
+        "values": [
+          "Introduction",
+          "Motivation"
+        ]
+      },
+      {
+        "key": "BACKGROUND",
+        "values": [
+          "Related Work",
+          "Literature Review",
+          "Background"
+        ]
+      },
+      {
+        "key": "CONCLUSION",
+        "values": [
+          "Conclusion",
+          "Discussion"
+        ]
+      },
+      {
+        "key": "RESULT",
+        "values": [
+          "Evaluation",
+          "Result"
+        ]
+      },
+      {
+        "key": "ABSTRACT",
+        "values": [
+          "Abstract"
+        ]
+      }
+    ]
+  }
+}
