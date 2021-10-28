@@ -19,4 +19,4 @@ RUN python -m nltk.downloader punkt
 
 ENV FLASK_APP=/work/identify_az_app.py
 
-ENTRYPOINT gunicorn --bind 0.0.0.0:8080 --timeout=60 identify_az_app:app
+ENTRYPOINT gunicorn --bind 0.0.0.0:8080 --timeout=200 identify_az_app:app

@@ -1,12 +1,14 @@
 import json
 import os
 
+import nltk
 import requests
 from flask import Flask
 from flask import request
 from werkzeug.utils import secure_filename
 
 from code.util import io_util
+from code.util import xml_util
 
 ALLOWED_EXTENSIONS = {'pdf'}
 
@@ -119,6 +121,68 @@ def extend_abstract(working_dir, paper_id):
     os.system(cmd)
 
 
+def get_section_selected_paragraph_clusters(working_dir, paper_id):
+    sections_name_list = get_sections_name_list(working_dir, paper_id)
+    abstract_sent_paragraphs = io_util.read_json(
+        io_util.join(working_dir, str(paper_id) + '_abstract_expansion_lmjm.json'))
+
+    sections_selected_paragraphs_map = {}
+    selected_paragraphs_set = set()
+
+    for sent_par_map in abstract_sent_paragraphs:
+        n = min(5, len(sent_par_map['similar_paragraphs']))
+        for i in range(n):
+            paragraph_info = sent_par_map['similar_paragraphs'][i]
+            if paragraph_info['paragraph_id'] in selected_paragraphs_set:
+                continue
+            if paragraph_info['section_name'] not in sections_selected_paragraphs_map:
+                sections_selected_paragraphs_map[paragraph_info['section_name']] = []
+            sections_selected_paragraphs_map[paragraph_info['section_name']].append(
+                {'paragraph_id': paragraph_info['paragraph_id'], 'text': paragraph_info['text']})
+            selected_paragraphs_set.add(paragraph_info['paragraph_id'])
+
+    ordered_sections_selected_paragraphs_map = []
+    for name in sections_name_list:
+        selected_paragraphs = []
+        if name in sections_selected_paragraphs_map:
+            selected_paragraphs = sorted(sections_selected_paragraphs_map[name], key=lambda d: d['paragraph_id'])
+        ordered_sections_selected_paragraphs_map.append(
+            {'section_name': name, 'selected_paragraphs': selected_paragraphs})
+    return ordered_sections_selected_paragraphs_map
+
+
+def get_sections_name_list(working_dir, paper_id):
+    paper_body = xml_util.read_xml_file(io_util.join(working_dir, str(paper_id) + '_discourse_section.xml'))
+    discourse_sections_tag = xml_util.get_all_tags(paper_body, "discourse_section")
+    sections_name_list = []
+    for discourse_section in discourse_sections_tag:
+        section_name = xml_util.get_attr_value(discourse_section, "section_name")
+        if section_name not in sections_name_list:
+            sections_name_list.append(section_name)
+    return sections_name_list
+
+
+def generate_response(ordered_sections_selected_paragraphs_map, paper_id):
+    section_sent_map = []
+    for section in ordered_sections_selected_paragraphs_map:
+        annotated_sentences = []
+        for par in section['selected_paragraphs']:
+            sentences = nltk.tokenize.sent_tokenize(par['text'])
+            sentences = [sent[:-1].strip() if sent.endswith('.') else sent.strip() for sent in sentences]
+            request_data = {"doc_id": str(paper_id), "abstract_sentences": sentences}
+            classifier_host = config['services_info']['abstract_classifier']['host']
+            classifier_end_point = config['services_info']['abstract_classifier']['end_point']
+
+            response = requests.post(classifier_host + classifier_end_point, json=request_data)
+            if response.status_code != 200:
+                continue
+
+            for sent in response.json()['abstract_sentences']:
+                annotated_sentences.append({"sent": sent['text'], "tag": config['az_mapping'][sent['az_annotation']]})
+        section_sent_map.append({'section_name': section['section_name'], 'selected_sentences': annotated_sentences})
+    return section_sent_map
+
+
 @app.route('/identify_az', methods=['POST'])
 def identify_az():
     pdf_paper = request.files['pdf_article']
@@ -158,4 +222,5 @@ def identify_az():
     print("Expanding the abstract")
     extend_abstract(working_dir, paper_id)
 
-    return "success"
+    ordered_sections_selected_paragraphs_map = get_section_selected_paragraph_clusters(working_dir, paper_id)
+    return {"paper_id": paper_id, "sections": generate_response(ordered_sections_selected_paragraphs_map, paper_id)}

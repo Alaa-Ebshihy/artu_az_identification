@@ -23,17 +23,17 @@
   },
 
   "az_mapping": {
-    "proposal": "Method",
+    "proposal": "Claim",
     "proposal_implementation": "Method",
     "observation": "Result",
     "result": "Result",
     "result_means": "Method",
-    "conclusion": "Result",
+    "conclusion": "Conclusion",
     "means": "Method",
-    "motivation_problem": "Method",
-    "motivation_hypothesis": "Method",
-    "motivation_background": "Method",
-    "information_additional": "Method"
+    "motivation_problem": "Claim",
+    "motivation_hypothesis": "Claim",
+    "motivation_background": "Claim",
+    "information_additional": "Claim"
   },
-  "az_categories": ["Method", "Result"]
+  "az_categories": ["Claim", "Method", "Result", "Conclusion"]
 }
