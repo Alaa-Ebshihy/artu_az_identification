@@ -162,10 +162,14 @@ def get_sections_name_list(working_dir, paper_id):
     return sections_name_list
 
 
-def generate_response(ordered_sections_selected_paragraphs_map, paper_id):
-    section_sent_map = []
+def generate_response(ordered_sections_selected_paragraphs_map, working_dir, paper_id):
+    section_sent_map = [{'section_name': 'Abstract',
+                         'selected_sentences': io_util.read_json(
+                             io_util.join(working_dir, str(paper_id) + '_abstract_sent_classification.json'))}]
     for section in ordered_sections_selected_paragraphs_map:
         annotated_sentences = []
+        if section['section_name'].lower() == 'abstract':
+            continue
         for par in section['selected_paragraphs']:
             sentences = nltk.tokenize.sent_tokenize(par['text'])
             sentences = [sent[:-1].strip() if sent.endswith('.') else sent.strip() for sent in sentences]
@@ -223,4 +227,5 @@ def identify_az():
     extend_abstract(working_dir, paper_id)
 
     ordered_sections_selected_paragraphs_map = get_section_selected_paragraph_clusters(working_dir, paper_id)
-    return {"paper_id": paper_id, "sections": generate_response(ordered_sections_selected_paragraphs_map, paper_id)}
+    return {"paper_id": paper_id,
+            "sections": generate_response(ordered_sections_selected_paragraphs_map, working_dir, paper_id)}
