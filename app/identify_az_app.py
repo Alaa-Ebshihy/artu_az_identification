@@ -37,7 +37,7 @@ def parse_paper(working_dir, paper_name, paper_id):
     parser_host = config['services_info']['pdf_parser']['host']
     parser_end_point = config['services_info']['pdf_parser']['end_point']
     #
-    with open(io_util.join(working_dir, paper_name), "rb") as a_file:
+    with open(io_util.join(working_dir, str(paper_id) + ".pdf"), "rb") as a_file:
         file_dict = {"input": a_file}
         response = requests.post(parser_host + parser_end_point, files=file_dict)
 
