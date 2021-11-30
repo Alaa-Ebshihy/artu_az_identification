@@ -164,13 +164,15 @@ def get_sections_name_list(working_dir, paper_id):
 
 def generate_response(ordered_sections_selected_paragraphs_map, working_dir, paper_id):
     section_sent_map = [{'section_name': 'Abstract',
-                         'selected_sentences': io_util.read_json(
-                             io_util.join(working_dir, str(paper_id) + '_abstract_sent_classification.json'))}]
+                         'selected_sentences': [{"par_id": 0, 'sentences': io_util.read_json(
+                             io_util.join(working_dir, str(paper_id) + '_abstract_sent_classification.json'))}]}
+                        ]
     for section in ordered_sections_selected_paragraphs_map:
-        annotated_sentences = []
         if section['section_name'].lower() == 'abstract':
             continue
+        par_annotated_sent_map = []
         for par in section['selected_paragraphs']:
+            annotated_sentences = []
             sentences = nltk.tokenize.sent_tokenize(par['text'])
             sentences = [sent[:-1].strip() if sent.endswith('.') else sent.strip() for sent in sentences]
             request_data = {"doc_id": str(paper_id), "abstract_sentences": sentences}
@@ -183,7 +185,8 @@ def generate_response(ordered_sections_selected_paragraphs_map, working_dir, pap
 
             for sent in response.json()['abstract_sentences']:
                 annotated_sentences.append({"sent": sent['text'], "tag": config['az_mapping'][sent['az_annotation']]})
-        section_sent_map.append({'section_name': section['section_name'], 'selected_sentences': annotated_sentences})
+            par_annotated_sent_map.append({"par_id": par['paragraph_id'], 'sentences': annotated_sentences})
+        section_sent_map.append({'section_name': section['section_name'], 'selected_sentences': par_annotated_sent_map})
     return section_sent_map
 
 
