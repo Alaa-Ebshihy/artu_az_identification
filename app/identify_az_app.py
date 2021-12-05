@@ -1,7 +1,6 @@
 import json
 import os
 
-import nltk
 import requests
 from flask import Flask
 from flask import request
@@ -129,6 +128,7 @@ def get_section_selected_paragraph_clusters(working_dir, paper_id):
 
     sections_selected_paragraphs_map = {}
     selected_paragraphs_set = set()
+    paragraph_id_sentences_map = get_paragraph_id_sentences_list(working_dir, paper_id)
 
     for sent_par_map in abstract_sent_paragraphs:
         n = min(5, len(sent_par_map['similar_paragraphs']))
@@ -139,7 +139,8 @@ def get_section_selected_paragraph_clusters(working_dir, paper_id):
             if paragraph_info['section_name'] not in sections_selected_paragraphs_map:
                 sections_selected_paragraphs_map[paragraph_info['section_name']] = []
             sections_selected_paragraphs_map[paragraph_info['section_name']].append(
-                {'paragraph_id': paragraph_info['paragraph_id'], 'text': paragraph_info['text']})
+                {'paragraph_id': paragraph_info['paragraph_id'],
+                 'text': paragraph_id_sentences_map[paragraph_info['paragraph_id']]})
             selected_paragraphs_set.add(paragraph_info['paragraph_id'])
 
     ordered_sections_selected_paragraphs_map = []
@@ -164,6 +165,15 @@ def get_sections_name_list(working_dir, paper_id):
     return sections_name_list
 
 
+def get_paragraph_id_sentences_list(working_dir, paper_id):
+    paper_body = io_util.read_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'))
+
+    paragraph_id_sentences_map = {}
+    for field in paper_body['fields']:
+        paragraph_id_sentences_map[field['paragraph_id']] = field['text']
+    return paragraph_id_sentences_map
+
+
 def generate_response(ordered_sections_selected_paragraphs_map, working_dir, paper_id):
     section_sent_map = [{'section_name': 'Abstract',
                          'selected_sentences': [{"par_id": 0, 'sentences': io_util.read_json(
@@ -175,8 +185,7 @@ def generate_response(ordered_sections_selected_paragraphs_map, working_dir, pap
         par_annotated_sent_map = []
         for par in section['selected_paragraphs']:
             annotated_sentences = []
-            sentences = nltk.tokenize.sent_tokenize(par['text'])
-            sentences = [sent[:-1].strip() if sent.endswith('.') else sent.strip() for sent in sentences]
+            sentences = par['text']
             request_data = {"doc_id": str(paper_id), "abstract_sentences": sentences}
             classifier_host = config['services_info']['abstract_classifier']['host']
             classifier_end_point = config['services_info']['abstract_classifier']['end_point']
