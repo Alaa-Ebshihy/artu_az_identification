@@ -8,7 +8,6 @@ from flask import request
 from werkzeug.utils import secure_filename
 
 from code.util import io_util
-from code.util import xml_util
 
 ALLOWED_EXTENSIONS = {'pdf'}
 
@@ -39,7 +38,8 @@ def parse_paper(working_dir, paper_name, paper_id):
     #
     with open(io_util.join(working_dir, str(paper_id) + ".pdf"), "rb") as a_file:
         file_dict = {"input": a_file}
-        response = requests.post(parser_host + parser_end_point, files=file_dict)
+        response = requests.post(parser_host + parser_end_point, files=file_dict,
+                                 data={'teiCoordinates': 1, "segmentSentences": 1})
 
     if response.status_code == 200:
         io_util.write_text_to_file(io_util.join(working_dir, str(paper_id) + ".tei.xml"), response.text)
@@ -51,22 +51,23 @@ def parse_paper(working_dir, paper_name, paper_id):
 
 # TODO: switch to API call
 def discourse_section_annotation(working_dir, paper_id):
-    cmd = "python " + io_util.join(config['app_data']['src_code_dir'], 'annotation/discourse_section_annotation.py') \
+    cmd = "python " + io_util.join(config['app_data']['src_code_dir'], 'annotation/discourse_section_annotator_json.py') \
           + ' ' + str(paper_id) \
           + ' ' + io_util.join(working_dir, str(paper_id) + '.tei.xml') \
-          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.xml')
+          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.json')
 
     print("Running the cmd:", cmd, "...")
     os.system(cmd)
 
 
 def extract_abstract_sentences(working_dir, paper_id):
-    cmd = "python " + io_util.join(config['app_data']['src_code_dir'], 'data_representation/abstract_sent_extractor.py') \
-          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.xml') \
-          + ' ' + io_util.join(working_dir, str(paper_id) + '_abstract_sent.txt')
+    discourse_section = io_util.read_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'))
+    abstract_sentences = []
+    for field in discourse_section['fields']:
+        if field['annotation']['discourse_section']['section_id'] == 'ABSTRACT':
+            abstract_sentences = abstract_sentences + field['text']
 
-    print("Running the cmd:", cmd, "...")
-    os.system(cmd)
+    io_util.write_list_to_file(io_util.join(working_dir, str(paper_id) + '_abstract_sent.txt'), abstract_sentences)
 
 
 def construct_abstract_sentences_request(working_dir, paper_id):
@@ -90,7 +91,7 @@ def classify_abstract_sentences(abstract_sent_classification_request, working_di
 
 def prepare_solr_input(working_dir, paper_id):
     cmd = "python " + io_util.join(config['app_data']['src_code_dir'], 'indexing_and_quering/index_file_builder.py') \
-          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.xml') \
+          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.json') \
           + ' ' + io_util.join(working_dir, str(paper_id) + '_solr_input.json')
 
     print("Running the cmd:", cmd, "...")
@@ -152,13 +153,14 @@ def get_section_selected_paragraph_clusters(working_dir, paper_id):
 
 
 def get_sections_name_list(working_dir, paper_id):
-    paper_body = xml_util.read_xml_file(io_util.join(working_dir, str(paper_id) + '_discourse_section.xml'))
-    discourse_sections_tag = xml_util.get_all_tags(paper_body, "discourse_section")
+    paper_body = io_util.read_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'))
+
     sections_name_list = []
-    for discourse_section in discourse_sections_tag:
-        section_name = xml_util.get_attr_value(discourse_section, "section_name")
+    for field in paper_body['fields']:
+        section_name = field['annotation']['discourse_section']['section_name']
         if section_name not in sections_name_list:
             sections_name_list.append(section_name)
+
     return sections_name_list
 
 

@@ -61,7 +61,7 @@ class TEIFile(object):
         if not self._body:
             paragraph_list = []
             for div in self.soup.find("text").find("body").find_all("div"):
-                if div.find("type") is None and div.find("head") is not None:
+                if div.find("type") is None:
                     # print(div.find("head"))
                     paragraph_list = paragraph_list + get_section_paragraphs(xml_util.elem_to_text(div.find("head")),
                                                                              div.find_all("p"))
@@ -72,8 +72,10 @@ class TEIFile(object):
 def get_section_paragraphs(section_head, paragraph_tag_list):
     section_paragraphs = []
     for paragraph_tag in paragraph_tag_list:
-        paragraph = Paragraph(xml_util.elem_to_text(paragraph_tag), section_head, get_paragraph_citation(paragraph_tag),
-                              get_paragraph_lexicon(paragraph_tag))
+        sentences = get_paragraph_sentences(paragraph_tag)
+        content = ' '.join(sentences)
+        paragraph = Paragraph(content, section_head, get_paragraph_citation(paragraph_tag),
+                              get_paragraph_lexicon(paragraph_tag), sentences)
         section_paragraphs.append(paragraph)
     return section_paragraphs
 
@@ -95,6 +97,14 @@ def get_paragraph_lexicon(paragraph_tag):
     return lexicon
 
 
+def get_paragraph_sentences(paragraph_tag):
+    sentence_tags = paragraph_tag.find_all("s")
+    sentences = []
+    for sent_tag in sentence_tags:
+        sentences.append(xml_util.elem_to_text(sent_tag))
+    return sentences
+
+
 @dataclass
 class Person:
     first_name: str
@@ -108,3 +118,4 @@ class Paragraph:
     parent_section: str
     citations: list
     lexicon: list
+    sentences: list
