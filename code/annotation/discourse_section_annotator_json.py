@@ -7,8 +7,8 @@ output: json for semi annotation
 import json
 from argparse import ArgumentParser
 
-import tei_file
 from code.util import io_util
+from code.util import tei_file
 
 ANNOTATION_CONFIG_FILE_PATH = "/work/code/configuration/annotation_config.json"  # TODO change as an argument
 # ANNOTATION_CONFIG_FILE_PATH = "/Volumes/Alaa-HDD-Mac/Work/PhD/Implementations/artu_az_identification/code/configuration/annotation_config.json"  # TODO change as an argument
