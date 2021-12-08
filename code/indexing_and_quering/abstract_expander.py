@@ -55,6 +55,9 @@ def get_similar_sent_paragraphs(document_id, solr_host, collection, similarity_f
     sent_to_similar_pargraphs_map[MAP_KEY_SIMILAR_PARAGRAPHS] = []
     for doc in docs:
         similar_paragraph = dict()
+        doc_id = doc[index_file_builder.XML_VALUE_DOCUMENT_ID][0]
+        if doc_id != document_id: #TODO check how this happen to return different doc_ids
+            continue
         similar_paragraph[index_file_builder.XML_VALUE_DOCUMENT_ID] = doc[index_file_builder.XML_VALUE_DOCUMENT_ID][0]
         similar_paragraph[index_file_builder.XML_VALUE_PARAGRAPH_ID] = doc[index_file_builder.XML_VALUE_PARAGRAPH_ID][0]
         similar_paragraph[index_file_builder.XML_VALUE_SECTION_ID] = doc[index_file_builder.XML_VALUE_SECTION_ID][0]
