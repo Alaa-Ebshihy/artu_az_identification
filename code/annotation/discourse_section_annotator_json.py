@@ -82,7 +82,7 @@ def construct_discourse_section_content(paragraph):
 
 
 def construct_lexicon_content(paragraph):
-    lexicon = {XML_ATTRIBUTE_ENTITY: str(paragraph.lexicon)}
+    lexicon = {XML_ATTRIBUTE_ENTITY: paragraph.lexicon}
     return lexicon
 
 
