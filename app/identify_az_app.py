@@ -2,6 +2,7 @@ import json
 import os
 
 import requests
+import spacy
 from flask import Flask
 from flask import request
 from werkzeug.utils import secure_filename
@@ -16,6 +17,8 @@ CONFIG_PATH = "/config/config.json"
 
 with open(CONFIG_PATH, "r") as fp:
     config = json.load(fp)
+
+nlp_lg = spacy.load('en_core_web_lg')
 
 
 def allowed_file(filename):
@@ -70,9 +73,13 @@ def extract_abstract_sentences(working_dir, paper_id):
 
 
 def construct_abstract_sentences_request(working_dir, paper_id):
+    # TODO merge her and split using spacy
     sentences = io_util.read_file_into_list(io_util.join(working_dir, str(paper_id) + '_abstract_sent.txt'))
+    par = ' '.join(sentences)
+    doc = nlp_lg(par)
+    request_sents = [sent.text for sent in doc.sents]
 
-    return {"doc_id": str(paper_id), "abstract_sentences": sentences}
+    return {"doc_id": str(paper_id), "abstract_sentences": request_sents}
 
 
 def classify_abstract_sentences(abstract_sent_classification_request, working_dir, paper_id):
@@ -185,8 +192,12 @@ def generate_response(ordered_sections_selected_paragraphs_map, working_dir, pap
         par_annotated_sent_map = []
         for par in section['selected_paragraphs']:
             annotated_sentences = []
+            # TODO here merge and use spacy model
             sentences = par['text']
-            request_data = {"doc_id": str(paper_id), "abstract_sentences": sentences}
+            merged_text = ' '.join(sentences)
+            doc = nlp_lg(merged_text)
+            request_sents = [sent.text for sent in doc.sents]
+            request_data = {"doc_id": str(paper_id), "abstract_sentences": request_sents}
             classifier_host = config['services_info']['abstract_classifier']['host']
             classifier_end_point = config['services_info']['abstract_classifier']['end_point']
 
