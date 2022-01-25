@@ -4,15 +4,15 @@
   },
   "services_info": {
     "pdf_parser" : {
-      "host": "http://172.17.0.2:8070",
+      "host": "http://35.234.75.66:8081",
       "end_point": "/api/processFulltextDocument"
     },
     "abstract_classifier": {
-      "host": "http://172.17.0.3:8080",
+      "host": "http://35.234.75.66:8080",
       "end_point": "/azbert/abstract_predict"
     },
     "solr": {
-      "host": "http://172.17.0.4:8983",
+      "host": "http://35.234.75.66:8082",
       "core": "artu_summarize_core"
     }
   },
@@ -33,7 +33,12 @@
     "motivation_problem": "Claim",
     "motivation_hypothesis": "Claim",
     "motivation_background": "Claim",
-    "information_additional": "Claim"
+    "information_additional": "Claim",
+    "claim": "Claim",
+    "method": "Cethod",
+    "result": "Result",
+    "conclusion": "Conclusion",
+    "other": "Other"
   },
   "az_categories": ["Claim", "Method", "Result", "Conclusion"]
 }
