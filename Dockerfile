@@ -16,7 +16,7 @@ COPY code /work/code
 ENV PYTHONPATH "${PYTHONPATH}:/work/code"
 
 RUN python -m nltk.downloader punkt
-RUN python -m spacy download en_core_web_lg
+# RUN python -m spacy download en_core_web_lg
 
 ENV FLASK_APP=/work/identify_az_app.py
 

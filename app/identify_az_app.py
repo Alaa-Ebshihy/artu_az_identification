@@ -2,7 +2,6 @@ import json
 import os
 
 import requests
-import spacy
 from flask import Flask
 from flask import request
 from werkzeug.utils import secure_filename
@@ -17,8 +16,6 @@ CONFIG_PATH = "/config/config.json"
 
 with open(CONFIG_PATH, "r") as fp:
     config = json.load(fp)
-
-nlp_lg = spacy.load('en_core_web_lg')
 
 
 def allowed_file(filename):
@@ -53,13 +50,16 @@ def parse_paper(working_dir, paper_name, paper_id):
 
 # TODO: switch to API call
 def discourse_section_annotation(working_dir, paper_id):
-    cmd = "python " + io_util.join(config['app_data']['src_code_dir'], 'annotation/discourse_section_annotator_json.py') \
-          + ' ' + str(paper_id) \
-          + ' ' + io_util.join(working_dir, str(paper_id) + '.tei.xml') \
-          + ' ' + io_util.join(working_dir, str(paper_id) + '_discourse_section.json')
-
-    print("Running the cmd:", cmd, "...")
-    os.system(cmd)
+    parser_host = config['services_info']['discourse_annotator']['host']
+    parser_end_point = config['services_info']['discourse_annotator']['end_point']
+    #
+    with open(io_util.join(working_dir, str(paper_id) + ".pdf"), "rb") as a_file:
+        file_dict = {"pdf_article": a_file}
+        discourse_section_annotation_response = requests.post(parser_host + parser_end_point,
+                                                              files=file_dict,
+                                                              data={"paper_id": paper_id})
+    io_util.write_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'),
+                       discourse_section_annotation_response.json())
 
 
 def extract_abstract_sentences(working_dir, paper_id):
@@ -73,13 +73,8 @@ def extract_abstract_sentences(working_dir, paper_id):
 
 
 def construct_abstract_sentences_request(working_dir, paper_id):
-    # TODO merge her and split using spacy
     sentences = io_util.read_file_into_list(io_util.join(working_dir, str(paper_id) + '_abstract_sent.txt'))
-    par = ' '.join(sentences)
-    doc = nlp_lg(par)
-    request_sents = [sent.text for sent in doc.sents]
-
-    return {"doc_id": str(paper_id), "abstract_sentences": request_sents}
+    return {"doc_id": str(paper_id), "abstract_sentences": sentences}
 
 
 def classify_abstract_sentences(abstract_sent_classification_request, working_dir, paper_id):
@@ -192,12 +187,7 @@ def generate_response(ordered_sections_selected_paragraphs_map, working_dir, pap
         par_annotated_sent_map = []
         for par in section['selected_paragraphs']:
             annotated_sentences = []
-            # TODO here merge and use spacy model
-            sentences = par['text']
-            merged_text = ' '.join(sentences)
-            doc = nlp_lg(merged_text)
-            request_sents = [sent.text for sent in doc.sents]
-            request_data = {"doc_id": str(paper_id), "abstract_sentences": request_sents}
+            request_data = {"doc_id": str(paper_id), "abstract_sentences": par['text']}
             classifier_host = config['services_info']['abstract_classifier']['host']
             classifier_end_point = config['services_info']['abstract_classifier']['end_point']
 
