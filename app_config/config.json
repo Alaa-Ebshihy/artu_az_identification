@@ -40,8 +40,6 @@
     "information_additional": "Claim",
     "claim": "Claim",
     "method": "Method",
-    "result": "Result",
-    "conclusion": "Conclusion",
     "other": "Other"
   },
   "az_categories": ["Claim", "Method", "Result", "Conclusion"]
