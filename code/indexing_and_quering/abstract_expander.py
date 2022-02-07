@@ -36,37 +36,44 @@ def get_abstract_sentences(abstract_sent_in_file):
 
 
 def get_similar_sent_paragraphs(document_id, solr_host, collection, similarity_field, sent):
-    query_params = {'q': sent,
-                    'fl': [SOLR_SCORE,
-                           index_file_builder.XML_VALUE_ID,
-                           index_file_builder.XML_VALUE_DOCUMENT_ID,
-                           index_file_builder.XML_VALUE_PARAGRAPH_ID,
-                           index_file_builder.XML_VALUE_SECTION_ID,
-                           index_file_builder.XML_VALUE_SECTION_NAME,
-                           index_file_builder.XML_VALUE_TEXT],
-                    'fq': [index_file_builder.XML_VALUE_DOCUMENT_ID + ':' + str(document_id),
-                           'NOT ' + index_file_builder.XML_VALUE_SECTION_ID + ':' + SECTION_ID_ABSTRACT],
-                    'defType': 'edismax',
-                    'qf': similarity_field}
-
-    docs = solr_util.query_index(solr_host, collection, query_params)
+    start = 0
+    rows = 10
     sent_to_similar_pargraphs_map = dict()
     sent_to_similar_pargraphs_map[MAP_KEY_SENT] = sent
     sent_to_similar_pargraphs_map[MAP_KEY_SIMILAR_PARAGRAPHS] = []
-    for doc in docs:
-        similar_paragraph = dict()
-        doc_id = doc[index_file_builder.XML_VALUE_DOCUMENT_ID][0]
-        if doc_id != document_id: #TODO check how this happen to return different doc_ids
-            continue
-        similar_paragraph[index_file_builder.XML_VALUE_DOCUMENT_ID] = doc[index_file_builder.XML_VALUE_DOCUMENT_ID][0]
-        similar_paragraph[index_file_builder.XML_VALUE_PARAGRAPH_ID] = doc[index_file_builder.XML_VALUE_PARAGRAPH_ID][0]
-        similar_paragraph[index_file_builder.XML_VALUE_SECTION_ID] = doc[index_file_builder.XML_VALUE_SECTION_ID][0]
-        similar_paragraph[
-            index_file_builder.XML_VALUE_SECTION_NAME] = "" if index_file_builder.XML_VALUE_SECTION_NAME not in doc else \
-        doc[index_file_builder.XML_VALUE_SECTION_NAME][0]
-        similar_paragraph[index_file_builder.XML_VALUE_TEXT] = doc[index_file_builder.XML_VALUE_TEXT][0]
-        similar_paragraph[SOLR_SCORE] = doc[SOLR_SCORE]
-        sent_to_similar_pargraphs_map[MAP_KEY_SIMILAR_PARAGRAPHS].append(similar_paragraph)
+
+    while start < 100 and len(sent_to_similar_pargraphs_map[MAP_KEY_SIMILAR_PARAGRAPHS]) == 0:
+        query_params = {'q': sent,
+                        'fl': [SOLR_SCORE,
+                               index_file_builder.XML_VALUE_ID,
+                               index_file_builder.XML_VALUE_DOCUMENT_ID,
+                               index_file_builder.XML_VALUE_PARAGRAPH_ID,
+                               index_file_builder.XML_VALUE_SECTION_ID,
+                               index_file_builder.XML_VALUE_SECTION_NAME,
+                               index_file_builder.XML_VALUE_TEXT],
+                        'fq': [index_file_builder.XML_VALUE_DOCUMENT_ID + ':' + str(document_id),
+                               'NOT ' + index_file_builder.XML_VALUE_SECTION_ID + ':' + SECTION_ID_ABSTRACT],
+                        'start': start,
+                        'rows': rows,
+                        'defType': 'edismax',
+                        'qf': similarity_field}
+
+        docs = solr_util.query_index(solr_host, collection, query_params)
+        for doc in docs:
+            similar_paragraph = dict()
+            doc_id = doc[index_file_builder.XML_VALUE_DOCUMENT_ID][0]
+            if doc_id != document_id: #TODO check how this happen to return different doc_ids
+                continue
+            similar_paragraph[index_file_builder.XML_VALUE_DOCUMENT_ID] = doc[index_file_builder.XML_VALUE_DOCUMENT_ID][0]
+            similar_paragraph[index_file_builder.XML_VALUE_PARAGRAPH_ID] = doc[index_file_builder.XML_VALUE_PARAGRAPH_ID][0]
+            similar_paragraph[index_file_builder.XML_VALUE_SECTION_ID] = doc[index_file_builder.XML_VALUE_SECTION_ID][0]
+            similar_paragraph[
+                index_file_builder.XML_VALUE_SECTION_NAME] = "" if index_file_builder.XML_VALUE_SECTION_NAME not in doc else \
+            doc[index_file_builder.XML_VALUE_SECTION_NAME][0]
+            similar_paragraph[index_file_builder.XML_VALUE_TEXT] = doc[index_file_builder.XML_VALUE_TEXT][0]
+            similar_paragraph[SOLR_SCORE] = doc[SOLR_SCORE]
+            sent_to_similar_pargraphs_map[MAP_KEY_SIMILAR_PARAGRAPHS].append(similar_paragraph)
+        start = start + rows + 1
     return sent_to_similar_pargraphs_map
 
 
