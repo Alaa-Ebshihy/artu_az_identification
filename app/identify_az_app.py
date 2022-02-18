@@ -163,25 +163,44 @@ def generate_response(ordered_sections_selected_paragraphs_map, working_dir, pap
                          'selected_sentences': [{"par_id": 0, 'sentences': io_util.read_json(
                              io_util.join(working_dir, str(paper_id) + '_abstract_sent_classification.json'))}]}
                         ]
+
+    request_data = construct_merged_paragraphs_request(ordered_sections_selected_paragraphs_map, paper_id)
+    classifier_host = config['services_info']['abstract_classifier']['host']
+    classifier_end_point = config['services_info']['abstract_classifier']['end_point']
+
+    response = requests.post(classifier_host + classifier_end_point, json=request_data)
+    par_sent_tag_map = get_par_sent_tag_map(response)
+
     for section in ordered_sections_selected_paragraphs_map:
         if section['section_name'].lower() == 'abstract':
             continue
         par_annotated_sent_map = []
         for par in section['selected_paragraphs']:
             annotated_sentences = []
-            request_data = {"doc_id": str(paper_id), "abstract_sentences": par['text']}
-            classifier_host = config['services_info']['abstract_classifier']['host']
-            classifier_end_point = config['services_info']['abstract_classifier']['end_point']
 
-            response = requests.post(classifier_host + classifier_end_point, json=request_data)
-            if response.status_code != 200:
-                continue
-
-            for sent in response.json()['abstract_sentences']:
-                annotated_sentences.append({"sent": sent['text'], "tag": config['az_mapping'][sent['az_annotation']]})
+            for sent in par['text']:
+                annotated_sentences.append({"sent": sent,
+                                            "tag": par_sent_tag_map[sent] if sent in par_sent_tag_map else 'Claim'})
             par_annotated_sent_map.append({"par_id": par['paragraph_id'], 'sentences': annotated_sentences})
         section_sent_map.append({'section_name': section['section_name'], 'selected_sentences': par_annotated_sent_map})
     return section_sent_map
+
+
+def construct_merged_paragraphs_request(ordered_sections_selected_paragraphs_map, paper_id):
+    request_data = {"doc_id": str(paper_id), "abstract_sentences": []}
+    for section in ordered_sections_selected_paragraphs_map:
+        if section['section_name'].lower() == 'abstract':
+            continue
+        for par in section['selected_paragraphs']:
+            request_data['abstract_sentences'].extend(par['text'])
+    return request_data
+
+
+def get_par_sent_tag_map(az_response):
+    par_sent_tag_map = {}
+    for sent in az_response.json()['abstract_sentences']:
+        par_sent_tag_map[sent['text']] = config['az_mapping'][sent['az_annotation']]
+    return par_sent_tag_map
 
 
 @app.route('/identify_az', methods=['POST'])
