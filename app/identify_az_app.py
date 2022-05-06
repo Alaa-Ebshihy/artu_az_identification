@@ -38,6 +38,7 @@ def discourse_section_annotation(working_dir, paper_id):
     with open(io_util.join(working_dir, str(paper_id) + ".pdf"), "rb") as a_file:
         file_dict = {"pdf_article": a_file}
         discourse_section_annotation_response = requests.post(parser_host + parser_end_point,
+                                                              verify=False,
                                                               files=file_dict,
                                                               data={"paper_id": paper_id})
     io_util.write_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'),
@@ -63,7 +64,7 @@ def classify_abstract_sentences(abstract_sent_classification_request, working_di
     classifier_host = config['services_info']['abstract_classifier']['host']
     classifier_end_point = config['services_info']['abstract_classifier']['end_point']
 
-    response = requests.post(classifier_host + classifier_end_point, json=abstract_sent_classification_request)
+    response = requests.post(classifier_host + classifier_end_point, verify=False, json=abstract_sent_classification_request)
 
     sent_tag_map = []
     for sent in response.json()['abstract_sentences']:
@@ -168,7 +169,7 @@ def generate_response(ordered_sections_selected_paragraphs_map, working_dir, pap
     classifier_host = config['services_info']['abstract_classifier']['host']
     classifier_end_point = config['services_info']['abstract_classifier']['end_point']
 
-    response = requests.post(classifier_host + classifier_end_point, json=request_data)
+    response = requests.post(classifier_host + classifier_end_point, verify=False, json=request_data)
     par_sent_tag_map = get_par_sent_tag_map(response)
 
     for section in ordered_sections_selected_paragraphs_map:
