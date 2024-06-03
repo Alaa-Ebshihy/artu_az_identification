@@ -40,9 +40,10 @@ def discourse_section_annotation(working_dir, paper_id):
         discourse_section_annotation_response = requests.post(parser_host + parser_end_point,
                                                               verify=False,
                                                               files=file_dict,
-                                                              data={"paper_id": paper_id})
+                                                              data={"paper_id": paper_id}) 
     io_util.write_json(io_util.join(working_dir, str(paper_id) + '_discourse_section.json'),
                        discourse_section_annotation_response.json())
+    return discourse_section_annotation_response.json()['title']
 
 
 def extract_abstract_sentences(working_dir, paper_id):
@@ -215,7 +216,7 @@ def identify_az():
 
     # 3. discourse section annotation
     print("Annotating discourse sections ...")
-    discourse_section_annotation(working_dir, paper_id)
+    title = discourse_section_annotation(working_dir, paper_id)
 
     # 4. extracting abstract sentences
     print("Extracting abstract sentences")
@@ -239,4 +240,5 @@ def identify_az():
 
     ordered_sections_selected_paragraphs_map = get_section_selected_paragraph_clusters(working_dir, paper_id)
     return {"paper_id": paper_id,
+            "title": title,
             "sections": generate_response(ordered_sections_selected_paragraphs_map, working_dir, paper_id)}
